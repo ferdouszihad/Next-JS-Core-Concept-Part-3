@@ -10,10 +10,17 @@ const getFoods = async (search) => {
     `https://taxi-kitchen-api.vercel.app/api/v1/foods/random?search=${search}`,
     { next: { revalidate: 10 } }
   );
+
   const data = await res.json();
   await new Promise((resolve) => setTimeout(resolve, 1000));
   return data.foods || [];
 };
+
+export const metadata = {
+  title: "All Foods",
+  description: "Best Fastfood in Noakhali",
+};
+
 const FoodsPage = async ({ searchParams }) => {
   const { search = "" } = await searchParams;
 

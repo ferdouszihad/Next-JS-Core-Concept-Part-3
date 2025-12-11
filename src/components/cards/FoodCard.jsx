@@ -1,6 +1,7 @@
 import Link from "next/link";
 import CartButton from "../buttons/CartButton";
 import style from "@/app/foods/foods.module.css";
+import Image from "next/image";
 
 export default function FoodCard({ food }) {
   const { title, foodImg, category, price, id } = food;
@@ -9,11 +10,19 @@ export default function FoodCard({ food }) {
     <div
       className={`border rounded-xl p-4 shadow hover:shadow-lg transition ${style.bgred}`}
     >
-      <img
+      {/* <img
         src={foodImg}
         alt={title}
         className="w-full h-44 object-cover rounded-lg"
-      />
+      /> */}
+
+      <Image
+        src={foodImg}
+        alt={title}
+        className="w-full h-44 object-cover rounded-lg"
+        width={300}
+        height={150}
+      ></Image>
 
       <div className="mt-3">
         <h2 className="text-lg font-semibold">{title}</h2>

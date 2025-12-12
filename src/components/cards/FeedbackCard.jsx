@@ -1,5 +1,5 @@
 "use client";
-import { formatDistanceToNow } from "date-fns";
+// import { formatDistanceToNow } from "date-fns";
 import React from "react";
 
 const FeedbackCard = ({ feedback }) => {
@@ -11,7 +11,9 @@ const FeedbackCard = ({ feedback }) => {
 
         {/* Time */}
         <p className="text-gray-500 text-sm mt-1">
-          {formatDistanceToNow(new Date(feedback.date), { addSuffix: true })}
+          {/* {formatDistanceToNow(new Date(feedback.date), { addSuffix: true })} */}
+          {new Date(feedback.date).toLocaleDateString()} ,{" "}
+          {new Date(feedback.date).toLocaleTimeString()}
         </p>
       </div>
 
